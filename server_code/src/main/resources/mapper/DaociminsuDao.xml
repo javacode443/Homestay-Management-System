@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.cl.dao.DaociminsuDao">
+
+	<!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.cl.entity.DaociminsuEntity" id="daociminsuMap">
+        <result property="minsumingcheng" column="minsumingcheng"/>
+        <result property="minsutupian" column="minsutupian"/>
+        <result property="longitude" column="longitude"/>
+        <result property="latitude" column="latitude"/>
+        <result property="fulladdress" column="fulladdress"/>
+    </resultMap>
+
+    <select id="selectListView"
+		resultType="com.cl.entity.view.DaociminsuView" >
+
+		SELECT  daociminsu.* FROM daociminsu  daociminsu 	        
+        <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectView"
+		resultType="com.cl.entity.view.DaociminsuView" >
+		SELECT * FROM daociminsu  daociminsu <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+
+</mapper>
